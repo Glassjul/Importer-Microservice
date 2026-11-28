@@ -31,7 +31,7 @@ def parse_csv_file(file):
 def define_words():
     request_data = request.get_json(silent=True)
 
-    if not request_data or not isinstance(request_data.get("words"), list):
+   if not isinstance(request_data, dict) or not isinstance(request_data.get("words"), list):
         return jsonify({
             "status": "error",
             "data": [],
